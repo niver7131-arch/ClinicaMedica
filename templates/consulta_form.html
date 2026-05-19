@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-stethoscope"></i> 
+                        {% if dato %}Editar Consulta{% else %}Registrar Consulta{% endif %}
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label class="form-label">Fecha</label>
+                            <input type="date" class="form-control" name="fecha" 
+                                   value="{{ dato.fecha.strftime('%Y-%m-%d') if dato else '' }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Médico</label>
+                            <select class="form-control" name="id_medico" required>
+                                <option value="">Seleccione un médico</option>
+                                {% for medico in medicos %}
+                                <option value="{{ medico.id_medico }}" 
+                                    {% if dato and dato.id_medico == medico.id_medico %}selected{% endif %}>
+                                    {{ medico.nombre }} - {{ medico.especialidad }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Paciente</label>
+                            <select class="form-control" name="id_paciente" required>
+                                <option value="">Seleccione un paciente</option>
+                                {% for paciente in pacientes %}
+                                <option value="{{ paciente.id_paciente }}"
+                                    {% if dato and dato.id_paciente == paciente.id_paciente %}selected{% endif %}>
+                                    {{ paciente.nombre }} ({{ paciente.edad }} años)
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Diagnóstico</label>
+                            <textarea class="form-control" name="diagnostico" rows="3" required>{{ dato.diagnostico if dato else '' }}</textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Tratamiento</label>
+                            <textarea class="form-control" name="tratamiento" rows="3" required>{{ dato.tratamiento if dato else '' }}</textarea>
+                        </div>
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{{ url_for('consultas_listar') }}" class="btn btn-secondary">Cancelar</a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save"></i> {% if dato %}Actualizar{% else %}Guardar{% endif %}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="card-header bg-success text-white">
+            <h4><i class="fas fa-calendar"></i> Filtrar Consultas por Fecha</h4>
+        </div>
+        <div class="card-body">
+            <form method="POST" class="row g-3">
+                <div class="col-auto">
+                    <input type="date" name="fecha" class="form-control" required>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-search"></i> Buscar
+                    </button>
+                </div>
+            </form>
+            
+            {% if consultas %}
+                <hr>
+                <h5 class="text-success">Resultados:</h5>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead class="table-success">
+                            <tr>
+                                <th>Paciente</th>
+                                <th>Médico</th>
+                                <th>Especialidad</th>
+                                <th>Diagnóstico</th>
+                                <th>Tratamiento</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for c in consultas %}
+                            <tr>
+                                <td>{{ c.paciente.nombre }}</td>
+                                <td>{{ c.medico.nombre }}</td>
+                                <td>{{ c.medico.especialidad }}</td>
+                                <td>{{ c.diagnostico }}</td>
+                                <td>{{ c.tratamiento }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
